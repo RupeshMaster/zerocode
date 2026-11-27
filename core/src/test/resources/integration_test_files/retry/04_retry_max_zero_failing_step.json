@@ -1,0 +1,18 @@
+{
+    "scenarioName": "Retry - max zero still verifies the step",
+    "steps": [
+        {
+            "name": "echo_order",
+            "retry": {
+                "max": 0,
+                "delay": 1
+            },
+            "request": {
+                "orderId": 1001
+            },
+            "assertions": {
+                "orderId": 2002
+            }
+        }
+    ]
+}

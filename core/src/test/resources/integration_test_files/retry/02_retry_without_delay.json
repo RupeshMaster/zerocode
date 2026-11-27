@@ -1,0 +1,17 @@
+{
+    "scenarioName": "Retry - delay omitted",
+    "steps": [
+        {
+            "name": "echo_order",
+            "retry": {
+                "max": 2
+            },
+            "request": {
+                "orderId": 1001
+            },
+            "assertions": {
+                "orderId": 1001
+            }
+        }
+    ]
+}

@@ -235,8 +235,9 @@ public class ZeroCodeMultiStepsScenarioRunnerImpl implements ZeroCodeMultiStepsS
         int retryDelay = 0;
         int retryMaxTimes = 1;
         if (thisStep.getRetry() != null) {
-            retryMaxTimes = thisStep.getRetry().getMax();
-            retryDelay = thisStep.getRetry().getDelay();
+            // The step always runs at least once, also when "max" is omitted, zero or negative
+            retryMaxTimes = Math.max(1, Optional.ofNullable(thisStep.getRetry().getMax()).orElse(1));
+            retryDelay = Optional.ofNullable(thisStep.getRetry().getDelay()).orElse(0);
             retryTillSuccess = true;
         }
 
